@@ -12,15 +12,15 @@ file. Read it before choosing any number.
 
 ## Steps
 
-1. **Find the laser repo.** It holds `laser/src/gcode_sim.py`. Look in the working
-   folder, then `gh repo list`; ask if it isn't obvious. Clone it if needed. Run
-   `git fetch` and look at **every branch**: the newest generator may be unmerged.
-   Read its `CLAUDE.md` first; it overrides this skill.
+1. **Find the laser repo.** It holds `lib/gcodeworks/gcode_sim.py`. Look in the
+   working folder, then `gh repo list`; ask if it isn't obvious. Clone it if needed,
+   fetch, and branch from `main`, which holds the shared tools and all lessons. Check
+   for open pull requests too. Read its `CLAUDE.md` first; it overrides this skill.
 2. **Ask once, together:** material, exact thickness, finished size, whether there
    is scrap for a test, and what will be underneath. Skip what is already known.
 3. **Check the art** against "Art rules" in the reference. Render it and look at it.
-4. **Simulate about four sizes** with the repo's `ornament/src/build_ornament.py`
-   (`--width`, `--out` a scratch folder). Compare detail loss, thin strips and
+4. **Simulate about four sizes** with the repo's
+   `./run projects/ornament/src/build_ornament.py` (`--width`, `--out` a scratch folder). Compare detail loss, thin strips and
    small cut-outs. Recommend one size and name each art change with its reason.
 5. **Agree on the settings.** Say which numbers were burned before on this material
    and which are guesses. Mention engraving depth: the simulator can't see it.
@@ -31,11 +31,14 @@ file. Read it before choosing any number.
    with this job's sizes, clearances and times. Remove or name superseded files so the
    wrong one can't be loaded.
 8. **Afterwards, ask how it went** and record it in the laser repo: settings, material,
-   thickness, passes used, what didn't cut, what came loose. Commit on the job's own
-   branch.
+   thickness, passes used, what didn't cut, what came loose. Give the job its own
+   folder in `projects/`, add it to `regression/check.py`, run
+   `./run regression/check.py`, and open a pull request to `main`.
 
 ## Rules
 
+- **Shared code changes must not alter existing projects.** The regression check has to
+  pass before a merge. Use `--approve` only for a change the user agreed to.
 - **Never invent a machine or material number.** Use the repo's notes, the maker's
   published figures, or call it a guess.
 - **Changed art means a full rebuild and re-check**, including the comparison of the
